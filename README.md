@@ -90,4 +90,4 @@ python3 scripts/build.py
 
 ## License
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — 基于 MIT，但明确禁止 Anthropic 及其关联方、爬虫和 Claude 系列模型使用本仓库内容。
+[MIT + No Capture License (MITNC-1.1)](LICENSE) — 基于 MIT，但对「在公开数据上训练模型、却对公众限制科研/软件用途，或把前沿模型只提供给 VIP 小圈子」的 AI 实验室（含 Anthropic/Claude）及其关联方、爬虫和模型不予授权；非排除方的商用、fork、转售完全自由，停止相关行为满 30 天授权恢复。
