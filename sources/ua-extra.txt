@@ -1,0 +1,6 @@
+# 人工维护的额外 User-Agent 关键字（与 SAIL 文件里的服务名合并去重，一行一个，支持 # 注释）
+# 官方四个机器人（ClaudeBot / Claude-User / Claude-SearchBot / Claude-Agent）由 sail 自动带入，无需重复填写。
+Claude-Web
+anthropic-ai
+Claude-Code
+claude-cli

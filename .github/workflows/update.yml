@@ -1,0 +1,59 @@
+name: Update Claude / Anthropic blocklists
+
+on:
+  schedule:
+    # 每 6 小时刷新一次（官方列表变更不频繁，但 IP 可能随时调整）
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'sources/**'
+      - '.github/workflows/update.yml'
+
+concurrency:
+  group: update-blocklist
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build lists
+        run: python3 scripts/build.py
+
+      - name: Commit changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- dist; then
+            date -u +%FT%TZ > .github/last-checked
+            git add dist .github/last-checked
+            git commit -m "chore: update Claude/Anthropic blocklists ($(date -u +%F))"
+            git push
+            exit 0
+          fi
+          echo "列表无变化"
+          # 公开仓库 60 天无提交会被禁用定时工作流：无事发生时每 40 天续一次
+          last=0
+          if [ -f .github/last-checked ]; then
+            last=$(date -u -r .github/last-checked +%s 2>/dev/null || echo 0)
+          fi
+          now=$(date -u +%s)
+          if [ $((now - last)) -gt $((40 * 86400)) ]; then
+            date -u +%FT%TZ > .github/last-checked
+            git add .github/last-checked
+            git commit -m "chore: keep scheduled workflow alive"
+            git push
+          fi
