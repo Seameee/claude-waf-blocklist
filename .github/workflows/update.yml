@@ -23,9 +23,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -37,13 +37,25 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          push_retry() {
+            for i in 1 2 3; do
+              if git push; then return 0; fi
+              echo "push 被拒，rebase 后重试 ($i/3)"
+              sleep 3
+              git pull --rebase --autostash origin main || true
+            done
+            return 1
+          }
+
           if ! git diff --quiet -- dist; then
             date -u +%FT%TZ > .github/last-checked
             git add dist .github/last-checked
             git commit -m "chore: update Claude/Anthropic blocklists ($(date -u +%F))"
-            git push
+            push_retry
             exit 0
           fi
+
           echo "列表无变化"
           # 公开仓库 60 天无提交会被禁用定时工作流：无事发生时每 40 天续一次
           last=0
@@ -55,5 +67,5 @@ jobs:
             date -u +%FT%TZ > .github/last-checked
             git add .github/last-checked
             git commit -m "chore: keep scheduled workflow alive"
-            git push
+            push_retry
           fi
