@@ -11,7 +11,8 @@
 | IP 黑名单 / IP 组（IPv4 + IPv6） | `https://raw.githubusercontent.com/Seameee/claude-waf-blocklist/main/dist/claude-ip.txt` |
 | IP 黑名单（仅 IPv4） | `https://raw.githubusercontent.com/Seameee/claude-waf-blocklist/main/dist/claude-ipv4.txt` |
 | IP 黑名单（仅 IPv6） | `https://raw.githubusercontent.com/Seameee/claude-waf-blocklist/main/dist/claude-ipv6.txt` |
-| User-Agent 黑名单 | `https://raw.githubusercontent.com/Seameee/claude-waf-blocklist/main/dist/claude-ua.txt` |
+| User-Agent 黑名单（一行一个关键字） | `https://raw.githubusercontent.com/Seameee/claude-waf-blocklist/main/dist/claude-ua.txt` |
+| User-Agent 黑名单（单行正则） | `https://raw.githubusercontent.com/Seameee/claude-waf-blocklist/main/dist/claude-ua-regex.txt` |
 | 完整数据 + 元数据（JSON） | `https://raw.githubusercontent.com/Seameee/claude-waf-blocklist/main/dist/claude-block.json` |
 
 `raw.githubusercontent.com` 访问不畅时可换 jsDelivr 镜像：
@@ -19,6 +20,7 @@
 ```
 https://cdn.jsdelivr.net/gh/Seameee/claude-waf-blocklist@main/dist/claude-ip.txt
 https://cdn.jsdelivr.net/gh/Seameee/claude-waf-blocklist@main/dist/claude-ua.txt
+https://cdn.jsdelivr.net/gh/Seameee/claude-waf-blocklist@main/dist/claude-ua-regex.txt
 ```
 
 ## 在 1Panel WAF 里使用
@@ -47,6 +49,16 @@ https://cdn.jsdelivr.net/gh/Seameee/claude-waf-blocklist@main/dist/claude-ua.txt
 ### User-Agent
 
 `sail` 里的服务名（ClaudeBot / Claude-User / Claude-SearchBot / Claude-Agent）加上 `sources/ua-extra.txt` 里人工维护的补充关键字（Claude-Web、anthropic-ai、Claude-Code、claude-cli），一行一个，既是关键字也是合法正则。
+
+### User-Agent 正则（单行）
+
+某些 WAF 的 UA 规则一次只接受一条正则，这时用 `dist/claude-ua-regex.txt`，内容（随列表自动更新）：
+
+```
+ClaudeBot|Claude-User|Claude-SearchBot|Claude-Agent|Claude-Web|anthropic-ai|Claude-Code|claude-cli
+```
+
+远程链接：`https://raw.githubusercontent.com/Seameee/claude-waf-blocklist/main/dist/claude-ua-regex.txt`，也可以整行复制粘贴到 UA 黑名单规则里（不区分大小写的匹配模式更稳妥）。
 
 ## 自动更新
 
@@ -78,9 +90,4 @@ python3 scripts/build.py
 
 ## License
 
-MIT
-icles/8896518>、<https://support.claude.com/en/articles/18234133>
-
-## License
-
-MIT
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — 基于 MIT，但明确禁止 Anthropic 及其关联方、爬虫和 Claude 系列模型使用本仓库内容。
