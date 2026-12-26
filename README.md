@@ -25,7 +25,7 @@ https://cdn.jsdelivr.net/gh/Seameee/claude-waf-blocklist@main/dist/claude-ua.txt
 
 1. 进入 **WAF → 全局设置**，确认 WAF 总开关、`ipBlack`（IP 黑名单）和 `uaBlack`（User-Agent 黑名单）模块均为启用。
 2. **WAF → 黑白名单 → IP**：新建 / 编辑 IP 黑名单（或先建 IP 组再引用），把上面的 `claude-ip.txt` 链接作为远程列表下载，或直接粘贴文件内容（一行一个 IP / CIDR）。
-3. **WAF → 黑白名单 → User-Agent**：把 `claude-ua.txt` 链接填入远程下载，或粘贴内容（一行一个关键字）。
+3. **WAF → 黑白名单 → User-Agent**：把 `claude-ua.txt` 链接填入远程下载，或粘贴内容（一行一个关键字）；如果该处只支持填一条正则，用 `claude-ua-regex.txt` 的单行内容。
 4. 若规则只对单个网站生效，按需在 **WAF → 网站设置** 里确认目标网站已启用 WAF。
 
 > 1Panel 各版本界面略有差异：有的版本把远程列表放在「导入 / 远程下载 / 订阅」入口，有的在新增规则时可选 URL。总之目标是「给一个远程链接自动下载列表」，本仓库提供的文件就是纯文本、一行一条，没有注释和空行，方便任何导入方式解析。
@@ -75,6 +75,11 @@ python3 scripts/build.py
 - <https://claude.com/.well-known/sail>
 - <https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS399358>（及 AS400243、AS401551）
 - 官方说明：<https://support.claude.com/en/articles/8896518>、<https://support.claude.com/en/articles/18234133>
+
+## License
+
+MIT
+icles/8896518>、<https://support.claude.com/en/articles/18234133>
 
 ## License
 

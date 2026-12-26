@@ -1,0 +1,1 @@
+ClaudeBot|Claude-User|Claude-SearchBot|Claude-Agent|Claude-Web|anthropic-ai|Claude-Code|claude-cli

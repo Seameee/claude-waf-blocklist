@@ -198,6 +198,8 @@ def main():
     changed.append(write_if_changed(os.path.join(DIST, "claude-ipv4.txt"), "\n".join(v4_lines) + "\n"))
     changed.append(write_if_changed(os.path.join(DIST, "claude-ipv6.txt"), ("\n".join(v6_lines) + "\n") if v6_lines else ""))
     changed.append(write_if_changed(os.path.join(DIST, "claude-ua.txt"), "\n".join(ua) + "\n"))
+    ua_regex = "|".join(ua)
+    changed.append(write_if_changed(os.path.join(DIST, "claude-ua-regex.txt"), ua_regex + "\n"))
 
     meta = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -209,6 +211,7 @@ def main():
         "ipv4": v4_lines,
         "ipv6": v6_lines,
         "user_agents": ua,
+        "user_agent_regex": ua_regex,
     }
     # JSON 里不写 generated_at 变化之外的噪声；内容不变则保留旧文件避免无意义提交
     json_path = os.path.join(DIST, "claude-block.json")
